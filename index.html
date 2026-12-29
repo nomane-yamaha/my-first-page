@@ -1,0 +1,15 @@
+<h1 style="color: blue">Wassit calculator</h1>
+
+<p>Price of goods (MRU):</p>
+<input id="price" type="number">
+
+<button onclick="calculate()">Calculate</button>
+<p id="result"></p>
+
+<script>
+function calculate() {
+  let price = Number(document.getElementById("price").value);
+  let total = price * 1.05;
+  document.getElementById("result").innerText = "Total: " + total.toFixed(0) + " MRU";
+}
+</script>
