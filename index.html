@@ -3,13 +3,26 @@
 <p>Price of goods (MRU):</p>
 <input id="price" type="number">
 
+<p>Volume (m³):</p>
+<input id="volume" type="number">
+
+<p>Transport price per m³ (MRU):</p>
+<input id="rate" type="number">
+
+<br><br>
 <button onclick="calculate()">Calculate</button>
 <p id="result"></p>
 
 <script>
 function calculate() {
   let price = Number(document.getElementById("price").value);
-  let total = price * 1.05;
+  let volume = Number(document.getElementById("volume").value);
+  let rate = Number(document.getElementById("rate").value);
+
+  let fee = price * 0.05;
+  let transport = volume * rate;
+  let total = price + fee + transport;
+
   document.getElementById("result").innerText = "Total: " + total.toFixed(0) + " MRU";
 }
 </script>
