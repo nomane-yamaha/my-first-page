@@ -6,7 +6,7 @@
 <title>Wassit Services</title>
 <style>
   body { font-family: Arial; background: #f2f4f7; padding: 20px; }
-  .card { background: white; max-width: 400px; margin: auto; padding: 24px; border-radius: 12px; }
+  .card { background: white; max-width: 400px; margin: auto; padding: 24px; border-radius: 30px; }
   h1 { color: green; font-size: 24px; }
   input { width: 100%; padding: 12px; font-size: 16px; box-sizing: border-box; }
   button { width: 100%; padding: 14px; margin-top: 20px; font-size: 16px; background: green; color: white; border: none; border-radius: 8px; }
@@ -30,6 +30,9 @@
   <p id="fee"></p>
   <p id="transport"></p>
   <h2 id="result"></h2>
+
+  <!-- PIECE 1: the WhatsApp button -->
+  <button onclick="sendWhatsApp()">Send on WhatsApp</button>
 </div>
 
 <script>
@@ -49,6 +52,21 @@ function calculate() {
   show("fee", "Service fee (5%): " + fee.toFixed(0) + " MRU");
   show("transport", "Transport: " + transport.toFixed(0) + " MRU");
   show("result", "Total: " + total.toFixed(0) + " MRU");
+}
+
+// PIECE 2: what the WhatsApp button does
+function sendWhatsApp() {
+  let fee = document.getElementById("fee").innerText;
+  let transport = document.getElementById("transport").innerText;
+  let result = document.getElementById("result").innerText;
+
+  if (result === "") {
+    alert("Click Calculate first");
+    return;
+  }
+
+  let message = "Wassit Services - Quote\n" + fee + "\n" + transport + "\n" + result;
+  window.open("https://wa.me/?text=" + encodeURIComponent(message));
 }
 </script>
 </body>
